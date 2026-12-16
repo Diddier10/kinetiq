@@ -20,8 +20,12 @@ const allowedOrigins = (
   .map((origin) => origin.trim())
   .filter(Boolean);
 
-app.disable("x-powered-by");
-app.use(helmet());
+  app.disable("x-powered-by");
+
+  // Render opera detrás de un proxy.
+  app.set("trust proxy", 1);
+  
+  app.use(helmet());
 
 app.use(cors({
   origin(origin, callback) {
