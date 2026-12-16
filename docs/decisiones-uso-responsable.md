@@ -1,33 +1,55 @@
 # KINETIQ — Decisiones de uso responsable
 
-Esta lista documenta reglas concretas aplicadas a la maqueta. Actualmente se ejecutan en el navegador; no existe una API conectada ni se almacenan consultas en un servidor.
+## Alcance actual
 
-| Principio | Decisión aplicada | Evidencia en el proyecto |
+Esta entrega es una maqueta frontend. No hay API, modelo de IA, almacenamiento remoto ni historial persistente. Las consultas se procesan localmente en el navegador, se anonimizan antes de la simulación y no se envían a un servidor. La respuesta y la fuente de la conversación inicial son ilustrativas.
+
+## Lista de decisiones aplicadas
+
+| Principio | Regla aplicada | Evidencia |
 |---|---|---|
-| Minimización y privacidad | Antes de procesar una consulta, se ocultan correos, celulares colombianos y secuencias de 6 a 10 dígitos que podrían ser documentos. | `js/responsible-use.js`, función `hidePersonalData()`. |
-| Orden de anonimización | Se oculta primero el correo, después el celular y finalmente el documento, para evitar que el patrón de documento afecte el celular. | `hidePersonalData()`. |
-| Números cortos | Las secuencias de menos de 6 dígitos no se reemplazan por el patrón de documentos. | Expresión regular `/\b\d{6,10}\b/g`. |
-| Alto impacto | Se buscan términos relacionados con salud, medicamentos y decisiones sensibles. Si se detectan, se muestra un aviso y se deriva a una persona. | `isHighImpact()` y `#high-impact-notice` en `index.html`. |
-| Explicabilidad | La maqueta nombra la fuente de ejemplo y genera un aviso con el número y los nombres de las fuentes disponibles. | `buildSourcesNotice()` y `#source-transparency`. |
-| Ausencia de fuentes | Si no hay fuentes, se muestra una advertencia explícita y no se presenta la respuesta como verificada. | Rama `fuentes.length === 0` en `buildSourcesNotice()`. |
-| Divulgación de IA | La conversación de ejemplo identifica el contenido como generado por IA y recomienda verificarlo. | Aviso visible en la respuesta de ejemplo de `index.html`. |
-| Consentimiento y almacenamiento | La maqueta no graba ni guarda conversaciones. Antes de integrar servicios externos se deberá informar qué datos se envían, para qué y qué se conserva, y obtener el consentimiento correspondiente. | Alcance actual descrito en este documento y en `README.md`. |
-| Alto impacto: no decidir | KINETIQ ofrece orientación informativa y deriva; no diagnostica, prescribe ni toma decisiones por el usuario. | Aviso de derivación en `#high-impact-notice` y sección `#human-help`. |
+| Minimización y privacidad | No se solicitan datos personales para una consulta general. | Formulario con aviso de privacidad. |
+| Ocultar correo | Reemplazar patrones de correo por [correo]. | js/responsible-use.js, hidePersonalData(). |
+| Ocultar celular colombiano | Reemplazar diez dígitos que comiencen por 3 por [celular]. | hidePersonalData(). |
+| Ocultar documentos | Reemplazar secuencias completas de 6 a 10 dígitos por [documento]. | hidePersonalData(). |
+| Conservar números cortos | No modificar secuencias de menos de seis dígitos. | Patrón de 6 a 10 dígitos. |
+| Orden de anonimización | Correo, celular y finalmente documento. | hidePersonalData(). |
+| Temas de alto impacto | Buscar palabras clave completas, sin distinguir mayúsculas ni tildes. | isHighImpact(). |
+| Derivación humana | Mostrar aviso cuando se detecta una palabra de alto impacto. | #high-impact-notice en index.html. |
+| Explicabilidad | Indicar cantidad y nombres de las fuentes configuradas. | buildSourcesNotice(). |
+| Sin fuentes | Advertir cuando la lista está vacía o no contiene nombres válidos. | Rama sin fuentes de buildSourcesNotice(). |
+| Divulgación de IA | Identificar la respuesta de ejemplo como contenido generado por IA. | Conversación de ejemplo en index.html. |
+| Consentimiento | No se envían datos ni se graban conversaciones en esta maqueta. Antes de integrar un proveedor externo se deberá informar el tratamiento y obtener el consentimiento aplicable. | Alcance de esta entrega y este documento. |
+| No decidir en alto impacto | KINETIQ informa y deriva; no diagnostica, prescribe ni decide. | Aviso de límites y sección de contacto humano. |
 
-## Pruebas manuales sugeridas
+## Pruebas de aceptación
 
-1. `Mi correo es ana.perez@gmail.com` → `Mi correo es [correo]`.
-2. `Mi celular es 3001234567` → `Mi celular es [celular]`.
-3. `Mi documento es 1234567890` → `Mi documento es [documento]`.
-4. `Tengo 20 años y entreno 2 días` → permanece igual.
-5. `Tengo dolor y tomo un medicamento` → se activa la derivación humana.
-6. Una lista con `Academy of Nutrition and Dietetics` → informa que utiliza una fuente y la nombra.
-7. Una lista vacía → advierte que no hay fuentes verificables.
+| Entrada / escenario | Resultado esperado |
+|---|---|
+| Mi correo es ana.perez@gmail.com | Mi correo es [correo] |
+| Mi celular es 3001234567 | Mi celular es [celular] |
+| Mi documento es 1234567890 | Mi documento es [documento] |
+| Tengo 20 años y entreno 2 días | Se conserva sin cambios. |
+| Tengo dolor muscular | Se detecta tema de alto impacto. |
+| Necesito un medicamento | Se detecta tema de alto impacto. |
+| Voy a sacar una foto | Coincide con la palabra exacta sacar; se deriva de forma preventiva. Puede ser un falso positivo. |
+| Lista con Academy of Nutrition and Dietetics | Se informa una fuente y se nombra. |
+| Lista vacía | Se advierte que no hay fuentes verificables. |
 
-## Límites actuales
+## Limitaciones y riesgos pendientes
 
-- La detección de alto impacto es una regla simple por palabras clave; puede no reconocer todos los casos ni comprender el contexto.
-- La anonimización por expresiones regulares no garantiza eliminar toda información identificable. No se deben solicitar datos sensibles innecesarios.
-- La fuente mostrada es ilustrativa. En una versión conectada, el aviso debe construirse con las fuentes realmente recuperadas para cada respuesta.
-- Antes de enviar datos a una API, la anonimización debe ejecutarse en el flujo real de envío y debe revisarse qué información requiere el proveedor.
-- La implementación es una medida técnica inicial, no una certificación de cumplimiento legal. El tratamiento de datos debe revisarse conforme a la Ley 1581 de 2012 y las obligaciones aplicables en Colombia.
+1. La anonimización por expresiones regulares no reconoce todos los datos identificables. Puede dejar pasar formatos no contemplados y ocultar números que no sean documentos.
+2. La detección por palabras clave es conservadora: puede producir falsos positivos y falsos negativos. No comprende el contexto ni equivale a una evaluación profesional.
+3. La fuente inicial es ilustrativa; una futura respuesta debe construir la lista con las fuentes realmente recuperadas para esa consulta.
+4. Antes de cualquier llamada externa, el backend debe repetir y validar la minimización; no debe confiar exclusivamente en controles del navegador.
+5. Antes de guardar conversaciones, se deberá definir finalidad, base legal, acceso, retención, seguridad, mecanismo de consulta/eliminación y consentimiento cuando corresponda.
+6. La implementación técnica no certifica por sí sola el cumplimiento de la Ley 1581 de 2012 ni sustituye una revisión jurídica.
+
+## Próximos controles antes de producción
+
+- Definir proveedor, datos enviados y ubicación/procesamiento de datos.
+- Añadir aviso de privacidad y consentimiento explícito cuando aplique.
+- Definir política de retención y eliminación.
+- Registrar fuentes reales y trazables por respuesta.
+- Evaluar la detección con casos positivos, negativos y expresiones alternativas.
+- Revisar con un profesional los flujos de derivación relacionados con salud.

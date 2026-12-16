@@ -1,5 +1,7 @@
 // KINETIQ — interacción de maqueta con controles de uso responsable.
-// No hay API conectada: la consulta se anonimiza localmente y luego se simula el error.
+// No hay API conectada: la consulta se anonimiza localmente y el resultado se simula.
+"use strict";
+
 const form = document.querySelector("#question-form");
 const input = document.querySelector("#question");
 const conversation = document.querySelector("#conversation-example");
@@ -12,24 +14,24 @@ const sendButton = document.querySelector("#send-button");
 const retryButton = document.querySelector("#retry-button");
 
 let lastQuestion = ""; // Solo conserva la versión anonimizada.
-let pendingTimer;
+let pendingTimer = null;
 let lastQuestionIsHighImpact = false;
 
 function showState(state) {
-  conversation.classList.toggle("hidden", state === "empty");
+  conversation.classList.toggle("hidden", state !== "answer");
   emptyState.classList.toggle("hidden", state !== "empty");
   loadingState.classList.toggle("hidden", state !== "loading");
   errorState.classList.toggle("hidden", state !== "error");
 }
 
-function updateSafetyNotices(question) {
-  const wasRedacted = question !== input.value.trim();
+function updateSafetyNotices(originalQuestion, safeQuestion) {
+  const wasRedacted = safeQuestion !== originalQuestion;
   privacyFeedback.textContent = wasRedacted
     ? "Por privacidad, se ocultaron datos personales reconocibles antes de procesar la consulta."
-    : "No se detectaron correos, celulares ni documentos en esta consulta.";
+    : "No se detectaron correos, celulares ni documentos reconocibles en esta consulta.";
   privacyFeedback.classList.remove("hidden");
 
-  lastQuestionIsHighImpact = window.KinetiqResponsibleUse.isHighImpact(question);
+  lastQuestionIsHighImpact = window.KinetiqResponsibleUse.isHighImpact(safeQuestion);
   highImpactNotice.classList.toggle("hidden", !lastQuestionIsHighImpact);
 }
 
@@ -50,9 +52,9 @@ form.addEventListener("submit", (event) => {
   const originalQuestion = input.value.trim();
   if (!originalQuestion) return;
 
-  // Anonimizar antes de cualquier posible llamada a una API.
+  // Anonimizar ANTES de cualquier posible llamada futura a una API.
   const safeQuestion = window.KinetiqResponsibleUse.hidePersonalData(originalQuestion);
-  updateSafetyNotices(safeQuestion);
+  updateSafetyNotices(originalQuestion, safeQuestion);
   simulateQuestion(safeQuestion);
 });
 
@@ -70,7 +72,8 @@ document.querySelectorAll(".suggestion").forEach((button) => {
   });
 });
 
-// Aviso demostrativo de fuentes: en producción se alimentará con las fuentes recuperadas.
+// Fuente ilustrativa de la respuesta de ejemplo.
+// En producción, la lista debe proceder de las fuentes realmente recuperadas.
 const exampleSources = ["Academy of Nutrition and Dietetics"];
 const sourceNotice = window.KinetiqResponsibleUse.buildSourcesNotice(exampleSources);
 const sourceNoticeElement = document.querySelector("#source-transparency");
