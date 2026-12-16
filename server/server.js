@@ -12,36 +12,45 @@ const chatRouter = require("./routes/chat");
 const app = express();
 const port = Number(process.env.PORT) || 3000;
 
-const allowedOrigins = (
-  process.env.FRONTEND_ORIGINS ||
-  "http://localhost:5500,http://127.0.0.1:5500"
-)
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+// Orígenes autorizados para el frontend.
+const allowedOrigins = new Set([
+  "https://diddier10.github.io",
+  ...(
+    process.env.FRONTEND_ORIGINS || ""
+  )
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean)
+]);
 
-  app.disable("x-powered-by");
+app.disable("x-powered-by");
 
-  // Render opera detrás de un proxy.
-  app.set("trust proxy", 1);
-  
-  app.use(helmet());
+// Render funciona detrás de un proxy.
+app.set("trust proxy", 1);
 
-app.use(cors({
+app.use(helmet());
+
+// CORS: autorizar frontend y solicitudes previas OPTIONS.
+const corsOptions = {
   origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    }
+    if (!origin) return callback(null, true);
 
-    return callback(new Error("Origin not allowed by CORS"));
+    const normalizedOrigin = origin.trim().replace(/\/+$/, "");
+    return callback(
+      null,
+      allowedOrigins.has(normalizedOrigin)
+    );
   },
-  methods: ["GET", "POST"],
-  allowedHeaders: ["Content-Type"]
-}));
+  methods: ["GET", "POST", "OPTIONS"],
+  allowedHeaders: ["Content-Type"],
+  optionsSuccessStatus: 204
+};
+
+app.use(cors(corsOptions));
 
 app.use(express.json({ limit: "10kb" }));
 
-// Limitar solicitudes ANTES de ejecutar las rutas.
+// Limitar solicitudes antes de ejecutar las rutas.
 app.use("/api", rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 30,
@@ -62,12 +71,6 @@ app.get("/health", (_req, res) => {
 });
 
 app.use((error, _req, res, _next) => {
-  if (error.message === "Origin not allowed by CORS") {
-    return res.status(403).json({
-      error: "Origen no autorizado."
-    });
-  }
-
   if (error instanceof SyntaxError && error.status === 400 && "body" in error) {
     return res.status(400).json({
       error: "El cuerpo JSON no es válido."
