@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0a0b">
+  <meta name="description" content="KINETIQ — Inteligencia aplicada a la nutrición y el rendimiento deportivo.">
+  <title>KINETIQ — Signature Experience</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          obsidian: "#0B0A0B",
+          ink: "#121012",
+          panel: "#171417",
+          line: "#30292D",
+          crimson: "#A92735",
+          rose: "#C58B91",
+          ivory: "#F1ECE7",
+          muted: "#9A9294"
+        },
+        fontFamily: {
+          sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+          display: ["Georgia", "Times New Roman", "serif"]
+        },
+        boxShadow: {
+          luxury: "0 30px 90px rgba(0,0,0,.42)",
+          subtle: "0 10px 40px rgba(0,0,0,.18)"
+        }
+      }}
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="grain min-h-screen">
+  <div class="pointer-events-none fixed inset-0 ambient"></div>
+
+  <div class="relative z-10 min-h-screen lg:grid lg:grid-cols-[244px_minmax(0,1fr)]">
+    <aside class="hidden min-h-screen flex-col border-r border-white/[.065] bg-black/20 px-7 py-8 lg:flex" aria-label="Navegación principal">
+      <a href="#home" class="flex items-center gap-3" aria-label="KINETIQ inicio">
+        <span class="grid h-9 w-9 place-items-center rounded-full border border-rose/40 text-sm font-semibold text-rose">K</span>
+        <span>
+          <span class="block text-[13px] font-semibold tracking-[.22em]">KINETIQ</span>
+          <span class="mt-1 block text-[8px] tracking-[.2em] text-zinc-600">SIGNATURE EXPERIENCE</span>
+        </span>
+      </a>
+
+      <div class="mt-16">
+        <p class="mb-4 text-[9px] font-medium uppercase tracking-[.22em] text-zinc-600">Workspace</p>
+        <nav class="space-y-1">
+          <a href="#assistant" aria-current="page" class="flex items-center gap-3 rounded-md border border-rose/15 bg-rose/[.055] px-3.5 py-3 text-[11px] font-medium text-ivory">
+            <span class="text-rose">✳</span> Nueva consulta
+          </a>
+          <a href="#approach" class="flex items-center gap-3 rounded-md px-3.5 py-3 text-[11px] text-zinc-500 transition hover:bg-white/[.035] hover:text-zinc-200">
+            <span class="text-zinc-600">⌘</span> Enfoque
+          </a>
+        </nav>
+      </div>
+
+      <div class="mt-auto">
+        <div class="mb-4 flex items-center gap-2 text-[9px] tracking-[.15em] text-zinc-500">
+          <span class="breathe h-1.5 w-1.5 rounded-full bg-rose"></span> ASISTENTE DISPONIBLE
+        </div>
+        <p class="text-[10px] leading-5 text-zinc-600">Orientación educativa para comprender mejor tu nutrición y rendimiento.</p>
+        <div class="mt-6 border-t border-white/[.07] pt-4 text-[8px] tracking-[.18em] text-zinc-700">KINETIQ © 2026</div>
+      </div>
+    </aside>
+
+    <main id="home" class="min-w-0">
+      <header class="flex items-center justify-between border-b border-white/[.065] px-5 py-4 sm:px-10">
+        <a href="#home" class="flex items-center gap-2.5 lg:hidden">
+          <span class="grid h-8 w-8 place-items-center rounded-full border border-rose/40 text-xs text-rose">K</span>
+          <span class="text-[11px] font-semibold tracking-[.2em]">KINETIQ</span>
+        </a>
+        <p class="hidden text-[9px] tracking-[.2em] text-zinc-600 sm:block">SPORTS NUTRITION INTELLIGENCE</p>
+        <div class="flex items-center gap-3">
+          <span class="hidden text-[9px] tracking-[.14em] text-zinc-700 sm:inline">ES / CO</span>
+          <span class="rounded-full border border-white/[.09] px-3 py-1.5 text-[8px] tracking-[.14em] text-zinc-500">PREVIEW</span>
+        </div>
+      </header>
+
+      <div class="mx-auto max-w-6xl px-5 pb-16 sm:px-10">
+        <section class="grid items-center gap-8 pb-12 pt-14 sm:pt-20 md:grid-cols-[1fr_auto]">
+          <div>
+            <p class="fade-up flex items-center gap-3 text-[9px] font-medium uppercase tracking-[.25em] text-rose">
+              <span class="h-px w-7 bg-rose/70"></span> A considered approach to performance
+            </p>
+            <h1 class="fade-up delay-1 mt-6 max-w-3xl text-[42px] font-medium leading-[1.06] tracking-[-.045em] text-ivory sm:text-6xl">
+              Entiende tu cuerpo.<br>
+              <span class="font-display italic font-normal text-rose">Eleva tu rendimiento.</span>
+            </h1>
+            <p class="fade-up delay-2 mt-6 max-w-xl text-[13px] leading-7 text-zinc-400">
+              Una experiencia inteligente para explorar nutrición deportiva, hidratación y recuperación. Información clara para tomar decisiones con criterio.
+            </p>
+            <a href="#assistant" class="fade-up delay-3 mt-8 inline-flex items-center gap-4 border-b border-rose/50 pb-2 text-[9px] font-semibold uppercase tracking-[.19em] text-ivory transition hover:border-rose hover:text-rose">
+              Comenzar una consulta <span class="text-rose">↗</span>
+            </a>
+          </div>
+          <div class="hidden md:block">
+            <div class="relative grid h-48 w-48 place-items-center rounded-full border border-white/[.08]">
+              <div class="absolute inset-4 rounded-full border border-rose/20"></div>
+              <div class="absolute inset-8 rounded-full border border-white/[.06]"></div>
+              <div class="text-center">
+                <div class="font-display text-6xl italic text-rose">K.</div>
+                <p class="mt-1 text-[7px] tracking-[.24em] text-zinc-600">MOVE WITH INTENT</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mb-8 grid gap-4 border-y border-white/[.07] py-5 sm:grid-cols-3">
+          <div class="flex gap-3">
+            <span class="font-display text-lg italic text-rose">01</span>
+            <div><h2 class="text-[10px] font-medium tracking-wide text-zinc-200">Pregunta</h2><p class="mt-1 text-[10px] leading-5 text-zinc-600">Explica qué quieres comprender.</p></div>
+          </div>
+          <div class="flex gap-3">
+            <span class="font-display text-lg italic text-rose">02</span>
+            <div><h2 class="text-[10px] font-medium tracking-wide text-zinc-200">Verifica</h2><p class="mt-1 text-[10px] leading-5 text-zinc-600">Consulta las fuentes disponibles.</p></div>
+          </div>
+          <div class="flex gap-3">
+            <span class="font-display text-lg italic text-rose">03</span>
+            <div><h2 class="text-[10px] font-medium tracking-wide text-zinc-200">Decide</h2><p class="mt-1 text-[10px] leading-5 text-zinc-600">Adapta la información a tu contexto.</p></div>
+          </div>
+        </section>
+
+        <aside class="mb-7 flex gap-3 border-l-2 border-rose/55 bg-white/[.018] px-4 py-3.5" aria-label="Aviso sobre los límites de la IA">
+          <span class="mt-0.5 text-rose/90">ⓘ</span>
+          <div>
+            <h2 class="text-[9px] font-semibold uppercase tracking-[.16em] text-zinc-300">Una herramienta de orientación, no un diagnóstico</h2>
+            <p class="mt-1 text-[10px] leading-5 text-zinc-500">KINETIQ es una IA y puede equivocarse o no conocer tu contexto completo. No sustituye a un nutricionista ni a un profesional de salud. Ante lesiones, enfermedades, síntomas, trastornos alimentarios o situaciones delicadas, busca atención humana.</p>
+          </div>
+        </aside>
+
+        <section id="assistant" class="overflow-hidden rounded-xl border border-white/[.085] bg-[#111012]/90 shadow-luxury" aria-label="Conversación con KINETIQ">
+          <div class="flex items-center justify-between border-b border-white/[.07] px-5 py-4 sm:px-7">
+            <div class="flex items-center gap-3">
+              <span class="grid h-8 w-8 place-items-center rounded-full border border-rose/35 text-[11px] text-rose">K</span>
+              <div>
+                <h2 class="text-[10px] font-semibold tracking-[.17em]">KINETIQ ASSISTANT</h2>
+                <p class="mt-1 text-[8px] tracking-[.12em] text-zinc-600">SPORTS NUTRITION · GENERAL GUIDANCE</p>
+              </div>
+            </div>
+            <span class="flex items-center gap-2 text-[8px] tracking-[.13em] text-zinc-500"><span class="breathe h-1.5 w-1.5 rounded-full bg-rose"></span> ONLINE</span>
+          </div>
+
+          <div class="min-h-[330px] space-y-7 px-5 py-7 sm:px-8 sm:py-8" aria-live="polite" aria-relevant="additions text">
+            <div id="empty-state" class="hidden py-9 text-center">
+              <div class="mx-auto grid h-12 w-12 place-items-center rounded-full border border-rose/25 font-display text-2xl italic text-rose">K.</div>
+              <h3 class="mt-5 font-display text-2xl italic text-ivory">¿En qué podemos ayudarte?</h3>
+              <p class="mt-2 text-[11px] text-zinc-500">Elige un tema para iniciar tu consulta.</p>
+              <div class="mt-6 flex flex-wrap justify-center gap-2">
+                <button class="suggestion soft-button rounded-full border border-white/[.1] px-4 py-2.5 text-[10px] text-zinc-400" data-prompt="¿Qué puedo comer antes de correr durante una hora?">Nutrición pre-entreno</button>
+                <button class="suggestion soft-button rounded-full border border-white/[.1] px-4 py-2.5 text-[10px] text-zinc-400" data-prompt="¿Cómo debo hidratarme durante una sesión de entrenamiento?">Hidratación</button>
+                <button class="suggestion soft-button rounded-full border border-white/[.1] px-4 py-2.5 text-[10px] text-zinc-400" data-prompt="¿Qué puedo comer después de entrenar para recuperarme?">Recuperación</button>
+              </div>
+            </div>
+
+            <div id="conversation-example" class="space-y-7">
+              <article class="flex justify-end">
+                <div class="max-w-[88%] rounded-2xl rounded-br-sm border border-rose/15 bg-rose/[.045] px-5 py-3.5">
+                  <p class="mb-2 text-[8px] font-medium uppercase tracking-[.17em] text-rose/90">Tu consulta</p>
+                  <p class="text-[12px] leading-6 text-zinc-200">¿Qué puedo comer antes de salir a correr durante una hora?</p>
+                </div>
+              </article>
+              <article class="flex items-start gap-3 sm:gap-4">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-rose/30 font-display text-sm italic text-rose">K</span>
+                <div class="min-w-0 flex-1">
+                  <div class="mb-3 flex items-center gap-2"><span class="text-[9px] font-semibold tracking-[.15em] text-zinc-300">KINETIQ</span><span class="text-[8px] text-zinc-600">· RESPUESTA DE EJEMPLO</span></div>
+                  <div class="text-[12px] leading-7 text-zinc-300">
+                    <p>Para correr durante una hora, puedes probar una comida o merienda fácil de digerir, principalmente con carbohidratos. Algunas opciones son un banano con yogur o una tostada con mermelada, según lo que toleres.</p>
+                    <p class="mt-3">Como orientación general, muchas personas comen entre 1 y 3 horas antes. Ajusta el momento y la cantidad a tu comodidad: no existe una opción única para todos.</p>
+                  </div>
+                  <div class="mt-5 border-t border-white/[.08] pt-4">
+                    <div class="flex items-center gap-2 text-[8px] font-semibold uppercase tracking-[.17em] text-rose"><span>↗</span> Fuente de referencia</div>
+                    <p class="mt-2 text-[10px] font-medium text-zinc-300">Academy of Nutrition and Dietetics</p>
+                    <p class="mt-1 text-[10px] leading-5 text-zinc-600">Recurso general sobre nutrición y ejercicio.</p>
+                    <a href="https://www.eatright.org/fitness" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex text-[9px] text-rose/90 underline decoration-rose/30 underline-offset-4 hover:text-rose">Consultar recurso original ↗</a>
+                    <p class="mt-2 text-[8px] leading-4 text-zinc-700">Ejemplo ilustrativo. La versión conectada mostrará la fuente real recuperada.</p>
+                  </div>
+                  <p class="mt-4 text-[8px] tracking-[.12em] text-zinc-700">CONTENIDO GENERADO POR IA · VERIFICA ANTES DE APLICAR</p>
+                </div>
+              </article>
+            </div>
+
+            <div id="loading-state" class="hidden" role="status" aria-label="El asistente está pensando">
+              <div class="flex items-start gap-3 sm:gap-4">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-rose/30 font-display text-sm italic text-rose">K</span>
+                <div class="rounded-xl border border-white/[.07] bg-white/[.02] px-4 py-3">
+                  <p class="text-[10px] text-zinc-300">Estoy revisando tu consulta…</p>
+                  <div class="dots mt-3 flex gap-1.5"><span class="h-1 w-1 rounded-full bg-rose"></span><span class="h-1 w-1 rounded-full bg-rose"></span><span class="h-1 w-1 rounded-full bg-rose"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="error-state" class="hidden" role="alert">
+              <div class="flex items-start gap-3 sm:gap-4">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-rose/35 text-xs text-rose">!</span>
+                <div class="flex-1 rounded-xl border border-rose/20 bg-rose/[.035] p-4">
+                  <h3 class="text-[10px] font-semibold text-rose">No puedo responder con suficiente seguridad</h3>
+                  <p class="mt-2 text-[11px] leading-6 text-zinc-400">No tengo información suficiente para responder con seguridad en este momento. Prefiero no inventar una recomendación.</p>
+                  <div class="mt-4 flex flex-wrap gap-3">
+                    <button id="retry-button" class="primary-button rounded-full bg-crimson px-4 py-2.5 text-[9px] font-semibold tracking-wide text-white">Intentar de nuevo ↻</button>
+                    <a href="#human-help" class="soft-button rounded-full border border-white/10 px-4 py-2.5 text-[9px] text-zinc-300">Hablar con una persona ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="question-form" class="border-t border-white/[.07] bg-black/15 px-5 py-5 sm:px-8 sm:py-6" aria-label="Enviar una pregunta">
+            <label for="question" class="mb-3 block text-[9px] font-medium uppercase tracking-[.17em] text-zinc-500">Escribe tu consulta</label>
+            <div class="flex flex-col gap-2 rounded-xl border border-white/[.11] bg-[#0c0b0c] p-2 transition focus-within:border-rose/50 focus-within:shadow-subtle sm:flex-row">
+              <input id="question" name="question" type="text" required maxlength="500" placeholder="Por ejemplo: ¿Qué debería comer después de entrenar?" class="min-w-0 flex-1 bg-transparent px-3 py-3 text-[11px] text-ivory outline-none placeholder:text-zinc-700">
+              <button id="send-button" type="submit" class="primary-button rounded-lg bg-crimson px-5 py-3 text-[9px] font-semibold uppercase tracking-[.13em] text-white disabled:cursor-not-allowed disabled:opacity-40">Enviar <span class="ml-2">↗</span></button>
+            </div>
+            <p class="mt-3 text-[8px] text-zinc-700">Evita compartir datos personales o información médica sensible.</p>
+          </form>
+        </section>
+
+        <section id="human-help" class="mt-6 flex flex-col justify-between gap-4 rounded-xl border border-white/[.07] bg-white/[.018] p-5 sm:flex-row sm:items-center sm:px-6">
+          <div>
+            <p class="text-[8px] font-medium uppercase tracking-[.18em] text-rose">Acompañamiento profesional</p>
+            <h2 class="mt-2 font-display text-xl italic text-ivory">La orientación humana importa.</h2>
+            <p class="mt-1 max-w-xl text-[10px] leading-5 text-zinc-500">Para condiciones médicas, lesiones, síntomas o situaciones delicadas, consulta con un profesional.</p>
+          </div>
+          <a href="mailto:orientacion@ejemplo.com?subject=Solicitud%20de%20orientaci%C3%B3n" class="soft-button inline-flex shrink-0 items-center justify-center gap-3 rounded-full border border-rose/30 px-5 py-3 text-[9px] font-medium text-ivory">Hablar con un coach <span class="text-rose">↗</span></a>
+        </section>
+
+        <section id="approach" class="mt-12 grid gap-6 border-t border-white/[.07] pt-7 sm:grid-cols-3">
+          <article><p class="font-display text-lg italic text-rose">01</p><h3 class="mt-2 text-[9px] font-semibold uppercase tracking-[.15em] text-zinc-300">Transparencia</h3><p class="mt-2 text-[10px] leading-5 text-zinc-600">Fuentes visibles para que puedas verificar la información.</p></article>
+          <article><p class="font-display text-lg italic text-rose">02</p><h3 class="mt-2 text-[9px] font-semibold uppercase tracking-[.15em] text-zinc-300">Responsabilidad</h3><p class="mt-2 text-[10px] leading-5 text-zinc-600">Reconocer la incertidumbre también forma parte de una buena respuesta.</p></article>
+          <article><p class="font-display text-lg italic text-rose">03</p><h3 class="mt-2 text-[9px] font-semibold uppercase tracking-[.15em] text-zinc-300">Criterio humano</h3><p class="mt-2 text-[10px] leading-5 text-zinc-600">Los temas sensibles deben recibir acompañamiento profesional.</p></article>
+        </section>
+
+        <footer class="mt-12 flex flex-col justify-between gap-3 border-t border-white/[.07] py-6 text-[8px] tracking-[.14em] text-zinc-700 sm:flex-row">
+          <span>© 2026 KINETIQ — SIGNATURE EXPERIENCE</span>
+          <span>SPORTS NUTRITION INTELLIGENCE</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

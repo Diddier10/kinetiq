@@ -1,0 +1,41 @@
+/* KINETIQ Signature Edition — estilos personalizados */
+:root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #0b0a0b;
+      color: #f1ece7;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .ambient {
+      background: radial-gradient(ellipse at 50% 0%, rgba(169,39,53,.12), transparent 58%);
+    }
+    .grain:after {
+      content:""; position:fixed; inset:0; z-index:30; pointer-events:none; opacity:.018;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+    }
+    .fade-up { animation: fadeUp .75s cubic-bezier(.2,.7,.2,1) both; }
+    .delay-1 { animation-delay: .1s; }
+    .delay-2 { animation-delay: .2s; }
+    .delay-3 { animation-delay: .3s; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes breathe { 0%,100% { opacity:.65; } 50% { opacity:1; } }
+    @keyframes dot { 0%,80%,100% { opacity:.25; transform:translateY(0); } 40% { opacity:1; transform:translateY(-3px); } }
+    .breathe { animation:breathe 2.8s ease-in-out infinite; }
+    .dots span { animation:dot 1.15s infinite ease-in-out; }
+    .dots span:nth-child(2) { animation-delay:.15s; }
+    .dots span:nth-child(3) { animation-delay:.3s; }
+    .surface {
+      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+      border: 1px solid rgba(255,255,255,.075);
+    }
+    .soft-button { transition: background .22s ease, border-color .22s ease, color .22s ease, transform .22s ease; }
+    .soft-button:hover { transform: translateY(-1px); border-color:rgba(197,139,145,.45); }
+    .primary-button { transition:transform .22s ease, background .22s ease, box-shadow .22s ease; }
+    .primary-button:hover { transform:translateY(-1px); background:#bd3442; box-shadow:0 8px 26px rgba(169,39,53,.2); }
+    :focus-visible { outline:2px solid #C58B91; outline-offset:4px; }
+    ::selection { background:#A92735; color:#fff; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+    }
