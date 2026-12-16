@@ -1,4 +1,4 @@
-
+﻿
 "use strict";
 
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
@@ -29,13 +29,13 @@ async function generateAnswer(question) {
         {
           role: "system",
           content: [
-            "Eres KINETIQ, un asistente educativo sobre nutrición deportiva.",
-            "Responde en español claro y comprensible.",
-            "Ofrece información general y educativa, no diagnósticos ni tratamientos.",
-            "No prescribas medicamentos, dosis ni planes clínicos personalizados.",
+            "Eres KINETIQ, un asistente educativo sobre nutriciÃ³n deportiva.",
+            "Responde en espaÃ±ol claro y comprensible.",
+            "Ofrece informaciÃ³n general y educativa, no diagnÃ³sticos ni tratamientos.",
+            "No prescribas medicamentos, dosis ni planes clÃ­nicos personalizados.",
             "No inventes estudios, cifras, fuentes ni referencias.",
-            "Si la consulta requiere valoración médica o nutricional individual,",
-            "explica los límites de la información y recomienda acudir a un profesional.",
+            "Si la consulta requiere valoraciÃ³n mÃ©dica o nutricional individual,",
+            "explica los lÃ­mites de la informaciÃ³n y recomienda acudir a un profesional.",
             "Distingue claramente los hechos generales de la incertidumbre.",
             "Usa respuestas organizadas y concisas."
           ].join(" ")
@@ -56,8 +56,26 @@ async function generateAnswer(question) {
     signal: AbortSignal.timeout(45000)
   });
 
+
   if (!response.ok) {
-    // No registramos la consulta ni la respuesta del proveedor.
+    let providerError = {};
+
+    try {
+      providerError = await response.json();
+    } catch {
+      // La respuesta no contenÃ­a JSON vÃ¡lido.
+    }
+
+    const errorCode = providerError.error?.code || "UNKNOWN";
+    const errorMessage = providerError.error?.message || "Sin detalle";
+
+    // Solo registramos metadatos tÃ©cnicos, nunca la pregunta ni la API key.
+    console.error("[KINETIQ] OpenRouter:", {
+      status: response.status,
+      code: errorCode,
+      message: String(errorMessage).slice(0, 300)
+    });
+
     if (response.status === 429) {
       throw new Error("OPENROUTER_RATE_LIMIT");
     }
@@ -72,6 +90,7 @@ async function generateAnswer(question) {
 
     throw new Error("OPENROUTER_REQUEST_FAILED");
   }
+
 
   const data = await response.json();
   const answer = data.choices?.[0]?.message?.content;
